@@ -34,7 +34,11 @@ Both algorithms are written **from scratch** (no ML or solver libraries). They r
 
 | Role | Name |
 |---|---|
-| AI Final Project — members | _TODO: add names_ |
+| AI Final Project — member | Theodore Bunquin |
+| AI Final Project — member | John Alcaraz |
+| AI Final Project — member | Paul Alcaraz |
+| AI Final Project — member | Christian Nayre |
+| AI Final Project — member | Daniel Villanueva |
 | Casama app (3rd-year Application Development) | _TODO: add names_ |
 | Subject / Instructor | Artificial Intelligence — _TODO_ |
 
