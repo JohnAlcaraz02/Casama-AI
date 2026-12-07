@@ -21,11 +21,11 @@ Both algorithms are written **from scratch** (no ML or solver libraries). They r
 2. [Problem & motivation](#-problem--motivation)
 3. [Algorithm 1 — Multinomial Naive Bayes](#-algorithm-1--multinomial-naive-bayes-task-classifier)
 4. [Algorithm 2 — CSP fair chore assignment](#-algorithm-2--csp-fair-chore-assignment)
-5. [Implementation & integration](#-implementation--integration)
-6. [How to run (scripts)](#-how-to-run-scripts)
+5. [Implementation & integration](#implementation--integration)
+6. [How to run (scripts)](#how-to-run-scripts)
 7. [Results](#-results)
 8. [Testing & verification](#-testing--verification)
-9. [Limitations & future work](#-limitations--future-work)
+9. [Limitations & future work](#limitations--future-work)
 10. [References](#-references)
 
 ---
@@ -109,7 +109,7 @@ Labelling guide we followed:
 - **diy**: cleaning and small fixes housemates do themselves.
 - **urgent**: safety hazards, things that block daily life right now, and messes that get worse fast. **medium**: should be done today or tomorrow. **low**: whenever convenient.
 
-> ⚠️ The dataset was written and labelled by the team; it is not scraped from real users. See [Limitations](#-limitations--future-work).
+> ⚠️ The dataset was written and labelled by the team; it is not scraped from real users. See [Limitations](#limitations--future-work).
 
 ### Training & evaluation protocol
 
@@ -166,6 +166,8 @@ flowchart TD
 ```
 
 ---
+
+<a id="implementation--integration"></a>
 
 ## 🛠️ Implementation & integration
 
@@ -226,6 +228,8 @@ Example: typing *"Gas leak smell near the stove"* switches the defaults *DIY / M
 4. **Add All to Maintenance Tasks** saves the chores as real tasks (must-do-now chores as *Urgent*). Those tasks then count toward the next fair assignment, so the system keeps balancing over time.
 
 ---
+
+<a id="how-to-run-scripts"></a>
 
 ## ▶️ How to run (scripts)
 
@@ -352,6 +356,8 @@ What the ablation shows:
 `flutter analyze` reports no new issues from the AI code.
 
 ---
+
+<a id="limitations--future-work"></a>
 
 ## ⚠️ Limitations & future work
 
