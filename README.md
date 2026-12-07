@@ -37,14 +37,12 @@ Both algorithms are written **from scratch** (no ML or solver libraries). They r
 | Theodore Bunquin | [bunquintheodore](https://github.com/bunquintheodore) | Presentation: introduction, app context, and problem definition. |
 | John Alcaraz | [johnalcaraz02](https://github.com/johnalcaraz02) | Sole developer of the AI extension: algorithms, dataset preparation, training, app integration, testing, evaluation, and technical documentation. Presentation: Naive Bayes algorithm and tokenization. |
 | Paul Alcaraz | [paulalcaraz0](https://github.com/paulalcaraz0) | Presentation: dataset, training process, classifier results, and maintenance-task demo. |
-| Christian Nayre | [kuzenky](https://github.com/kuzenky) | Presentation: CSP formulation, solver, and chore-assignment demo. |
+| Christian Nayre | [kuzenky](https://github.com/Kuzenky) | Presentation: CSP formulation, solver, and chore-assignment demo. |
 | Daniel Villanueva | [daniel-b-v](https://github.com/daniel-b-v) | Presentation: benchmarks, testing, limitations, and conclusion. |
 
 The AI extension builds on the original [Casama app](https://github.com/pol-xy/Casama) by the 3rd-year Application Development team.
 
 **Subject:** Artificial Intelligence. **Instructor:** Dr. Francis Jesmar Montalbo.
-
-The video narration script, split by speaker, is in [`docs/presentation/`](docs/presentation/README.md).
 
 ---
 
