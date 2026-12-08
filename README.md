@@ -44,7 +44,7 @@ The AI extension builds on the original [Casama app](https://github.com/pol-xy/C
 
 **Subject:** Artificial Intelligence. **Instructor:** Dr. Francis Jesmar Montalbo.
 
-**Video Presentation** [ https://drive.google.com/file/d/1cuQv3puUah6caWY_mo-2Hcz6WqDwC-Gu/view?usp=sharing ]
+**Video Presentation:** [Watch the video](https://drive.google.com/file/d/1cuQv3puUah6caWY_mo-2Hcz6WqDwC-Gu/view?usp=sharing)
 
 ---
 
