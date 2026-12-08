@@ -1,6 +1,6 @@
 # Casama AI 🦉🧠
 
-> **AI Final Project** — integrating Artificial Intelligence algorithms into **Casama**, a shared-living coordination app (3rd-year Application Development final project, Flutter + Supabase).
+> **AI Final Project**: integrating Artificial Intelligence algorithms into **Casama**, a shared-living coordination app (3rd-year Application Development final project, Flutter + Supabase).
 
 This repository adds two AI algorithms to the Casama app:
 
@@ -19,8 +19,8 @@ Both algorithms are written **from scratch** (no ML or solver libraries). They r
 
 1. [Team](#-team)
 2. [Problem & motivation](#-problem--motivation)
-3. [Algorithm 1 — Multinomial Naive Bayes](#-algorithm-1--multinomial-naive-bayes-task-classifier)
-4. [Algorithm 2 — CSP fair chore assignment](#-algorithm-2--csp-fair-chore-assignment)
+3. [Algorithm 1: Multinomial Naive Bayes](#-algorithm-1-multinomial-naive-bayes-task-classifier)
+4. [Algorithm 2: CSP fair chore assignment](#-algorithm-2-csp-fair-chore-assignment)
 5. [Implementation & integration](#implementation--integration)
 6. [How to run (scripts)](#how-to-run-scripts)
 7. [Results](#-results)
@@ -59,7 +59,7 @@ Casama already records maintenance tasks and has a Chore Roulette, but two pain 
 
 ---
 
-## 📨 Algorithm 1 — Multinomial Naive Bayes task classifier
+## 📨 Algorithm 1: Multinomial Naive Bayes task classifier
 
 ### Why Naive Bayes?
 
@@ -123,7 +123,7 @@ Script: [`ai/naive_bayes/train_classifier.py`](ai/naive_bayes/train_classifier.p
 
 ---
 
-## 🧩 Algorithm 2 — CSP fair chore assignment
+## 🧩 Algorithm 2: CSP fair chore assignment
 
 ### Formulation
 
@@ -131,10 +131,10 @@ Script: [`ai/naive_bayes/train_classifier.py`](ai/naive_bayes/train_classifier.p
 |---|---|
 | **Variables** | One per chore on the wheel (Take Out Trash, Grocery Run, Sweep, Mop, Clean Bathroom, Wipe Counters) |
 | **Domains** | The housemates in the household |
-| **C1 — availability** (hard, unary) | A chore marked *must be done now* (trash, counters) can only go to someone whose Casama presence is **Home** |
-| **C2 — capacity** (hard, global) | Nobody gets more than ⌈chores ÷ eligible housemates⌉ chores in one round |
-| **S1 — balance** (soft, objective) | Minimise **Σₘ (existing loadₘ + new effortₘ)²**. The sum of squares is smallest when loads are even, so people who already have open tasks get less. Existing load comes from that person's open Maintenance tasks. |
-| **S2 — rotation** (soft, objective) | +4 cost every time someone gets a chore they had last time |
+| **C1: availability** (hard, unary) | A chore marked *must be done now* (trash, counters) can only go to someone whose Casama presence is **Home** |
+| **C2: capacity** (hard, global) | Nobody gets more than ⌈chores ÷ eligible housemates⌉ chores in one round |
+| **S1: balance** (soft, objective) | Minimise **Σₘ (existing loadₘ + new effortₘ)²**. The sum of squares is smallest when loads are even, so people who already have open tasks get less. Existing load comes from that person's open Maintenance tasks. |
+| **S2: rotation** (soft, objective) | +4 cost every time someone gets a chore they had last time |
 
 Each chore has an **effort** weight (1 = quick, 3 = heavy, e.g. Clean Bathroom), so "fair" means fair in effort, not just in the number of chores.
 
@@ -209,7 +209,7 @@ flowchart LR
 
 The algorithm files (`naive_bayes_classifier.dart`, `chore_csp_solver.dart`) do not import Flutter. They can be unit-tested and benchmarked in plain Dart and reused with the Supabase backend later without changes.
 
-### Integration 1 — AI suggestions while creating a task
+### Integration 1: AI suggestions while creating a task
 
 1. The Maintenance screen loads the model in the background when it opens.
 2. Each keystroke in **Task Title** runs `classifier.suggest(title)`, which takes well under a millisecond.
@@ -220,7 +220,7 @@ The algorithm files (`naive_bayes_classifier.dart`, `chore_csp_solver.dart`) do 
 
 Example: typing *"Gas leak smell near the stove"* switches the defaults *DIY / Medium* to **Landlord / Urgent**.
 
-### Integration 2 — Fair Assign in Chore Roulette
+### Integration 2: Fair Assign in Chore Roulette
 
 1. In *Random Dormmate* mode there is a new **🦉 Fair Assign All (AI)** button under the wheel. The spinning wheel is kept for fun.
 2. The app builds the CSP from live data: each housemate's **Home/Out presence**, the **effort of their open Maintenance tasks**, and **which chores they had before**.
@@ -267,14 +267,14 @@ To **add training data**, append rows (`title,category,urgency`) to `ai/data/tas
 
 All numbers below come from the scripts above (fixed seeds, reproducible). Full reports: [`ai/results/naive_bayes_results.md`](ai/results/naive_bayes_results.md) · [`ai/results/csp_results.md`](ai/results/csp_results.md).
 
-### Naive Bayes — held-out test set (84 titles)
+### Naive Bayes: held-out test set (84 titles)
 
 | Classifier | Test accuracy | Macro F1 | Majority-class baseline | Chosen α (5-fold CV) |
 |---|---|---|---|---|
 | **Category** | **86.9 %** | 87.4 % | 38.1 % | 1.0 |
 | **Urgency** | **57.1 %** | 53.0 % | 41.7 % | 2.0 |
 
-**Category — confusion matrix** (rows = actual, columns = predicted)
+**Category: confusion matrix** (rows = actual, columns = predicted)
 
 | | diy | landlord | restock |
 |---|---|---|---|
@@ -284,7 +284,7 @@ All numbers below come from the scripts above (fixed seeds, reproducible). Full 
 
 Restock is almost perfect (F1 96 %) because shopping words (`buy`, `bili`, `ubos`, `restock`) are very distinctive. Most errors are between **DIY and Landlord**, e.g. *"Lagyan ng langis ang maingay na pinto"* (oil the squeaky door, DIY) was predicted Landlord because `pinto`/`maingay` usually appear in landlord repairs.
 
-**Urgency — confusion matrix**
+**Urgency: confusion matrix**
 
 | | low | medium | urgent |
 |---|---|---|---|
@@ -306,7 +306,7 @@ At the app's 0.6 threshold, the urgency field is auto-filled for about 1 in 3 ti
 - **landlord**: `ask`, `landlord`, `admin`, `request`, `broken`, `about`, `sira`, `lock`
 - **restock**: `buy`, `bili`, `restock`, `ubos`, `paper`, `more`, `load`, `soap`
 
-### CSP — 1000 simulated households
+### CSP: 1000 simulated households
 
 Each household has 3–6 housemates, each home with probability 0.6, and 4–8 chores (35 % of them must be done now). The CSP is compared with the **original random roulette** and with a sensible **greedy** heuristic (each chore goes to the currently least-loaded eligible person).
 
